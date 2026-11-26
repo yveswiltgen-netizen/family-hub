@@ -18,7 +18,8 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; }
+html, body { margin: 0; overflow-x: clip; max-width: 100%; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--sans);
   font-size: 15px;
@@ -265,8 +266,11 @@ textarea { resize: vertical; }
 /* Phone */
 @media (max-width: 760px) {
   body { font-size: 15px; }
+  /* iPhone zooms the page when a field under 16px gets focus, and stays zoomed in a home-screen app */
+  input, select, textarea { font-size: 16px; }
+  .shell { overflow-x: clip; }
   .sidebar { display: none; }
-  .main { padding: 20px 16px calc(96px + env(safe-area-inset-bottom)); }
+  .main { padding: max(20px, env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom)); width: 100%; }
   h1 { font-size: 28px; }
   .home-grid { grid-template-columns: 1fr; }
   .span2 { grid-column: auto; }
