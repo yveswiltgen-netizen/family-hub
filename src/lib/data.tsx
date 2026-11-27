@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { supabase } from './supabase'
 import type {
   Contact, EventException, EventRow, HouseholdJob, InboxItem, Occasion, Person,
-  PrepTemplate, Project, ProjectContact, SchoolHoliday, Task,
+  PrepTemplate, Project, ProjectContact, SchoolHoliday, Task, Trip,
 } from './types'
 
 export interface Data {
@@ -18,11 +18,12 @@ export interface Data {
   jobs: HouseholdJob[]
   contacts: Contact[]
   projectContacts: ProjectContact[]
+  trips: Trip[]
 }
 
 const empty: Data = {
   people: [], occasions: [], templates: [], events: [], exceptions: [], holidays: [], tasks: [],
-  inbox: [], projects: [], jobs: [], contacts: [], projectContacts: [],
+  inbox: [], projects: [], jobs: [], contacts: [], projectContacts: [], trips: [],
 }
 
 interface Ctx {
@@ -49,7 +50,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     try {
-      const [people, occasions, templates, events, exceptions, holidays, tasks, inbox, projects, jobs, contacts, projectContacts] =
+      const [people, occasions, templates, events, exceptions, holidays, tasks, inbox, projects, jobs, contacts, projectContacts, trips] =
         await Promise.all([
           all<Person>('people', '*', 'sort'),
           all<Occasion>('occasions', '*', 'name'),
@@ -63,8 +64,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
           all<HouseholdJob>('household_jobs', '*', 'next_due'),
           all<Contact>('contacts', '*', 'name'),
           all<ProjectContact>('project_contacts'),
+          all<Trip>('trips', '*, trip_people(person_id), trip_items(*)'),
         ])
-      setData({ people, occasions, templates, events, exceptions, holidays, tasks, inbox, projects, jobs, contacts, projectContacts })
+      setData({ people, occasions, templates, events, exceptions, holidays, tasks, inbox, projects, jobs, contacts, projectContacts, trips })
       setError(null)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))

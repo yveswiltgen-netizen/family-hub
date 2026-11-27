@@ -301,3 +301,16 @@ textarea { resize: vertical; }
   .page-head { flex-wrap: wrap; }
   .toolbar select { flex: 1; }
 }
+
+/* Trips */
+.row3 { display: grid; grid-template-columns: 1.2fr 0.8fr 1.4fr; gap: 12px; }
+.trip { display: flex; flex-direction: column; gap: 12px; }
+.trip-title { font-family: var(--serif); text-transform: none; letter-spacing: 0; font-size: 20px; margin: 0; }
+.trip-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.trip-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.trip-item + .trip-item { border-top: 1px solid #f0ebe2; }
+.trip-item.review { background: var(--holiday); margin: 0 -12px; padding: 10px 12px; border-radius: 10px; }
+.trip-icon { width: 32px; height: 32px; border-radius: 50%; background: #f1ece3; display: grid; place-items: center; flex-shrink: 0; color: var(--green); }
+.trip-main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; text-align: left; background: none; border: none; padding: 0; color: var(--ink); font: inherit; cursor: pointer; }
+.trip-main svg { vertical-align: -1px; }
+@media (max-width: 640px) { .row3 { grid-template-columns: 1fr 1fr; } .row3 > :last-child { grid-column: 1 / -1; } }

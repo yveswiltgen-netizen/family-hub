@@ -3,7 +3,7 @@ import { BrowserRouter, NavLink, Route, Routes, useLocation, useNavigate } from 
 import type { Session } from '@supabase/supabase-js'
 import {
   Home as HomeIcon, Calendar as CalIcon, Inbox as InboxIcon, Cake, FolderOpen, CircleCheck, Wrench,
-  Users, Settings as SettingsIcon, Plus, House, MoreHorizontal, LogOut,
+  Users, Plane, Settings as SettingsIcon, Plus, House, MoreHorizontal, LogOut,
 } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import { DataProvider, useData } from './lib/data'
@@ -20,11 +20,13 @@ import Todos from './pages/Todos'
 import Household from './pages/Household'
 import Contacts from './pages/Contacts'
 import Settings from './pages/Settings'
+import Trips from './pages/Trips'
 
 const NAV = [
   { to: '/', label: 'Home', icon: HomeIcon },
   { to: '/calendar', label: 'Calendar', icon: CalIcon },
   { to: '/inbox', label: 'Inbox', icon: InboxIcon },
+  { to: '/trips', label: 'Trips', icon: Plane },
   { to: '/occasions', label: 'Occasions', icon: Cake },
   { to: '/projects', label: 'Projects', icon: FolderOpen },
   { to: '/todos', label: 'To-dos', icon: CircleCheck },
@@ -84,6 +86,7 @@ function Shell() {
   const loc = useLocation()
   const nav = useNavigate()
   const inboxCount = data.inbox.filter((i) => !i.processed_at).length
+  const reviewCount = data.trips.flatMap((t) => t.trip_items).filter((i) => i.status === 'to_review').length
 
   useEffect(() => setMoreOpen(false), [loc.pathname])
 
@@ -103,6 +106,7 @@ function Shell() {
               <Icon size={18} />
               <span>{label}</span>
               {to === '/inbox' && inboxCount > 0 && <span className="badge">{inboxCount}</span>}
+              {to === '/trips' && reviewCount > 0 && <span className="badge">{reviewCount}</span>}
             </NavLink>
           ))}
         </nav>
@@ -121,6 +125,7 @@ function Shell() {
           <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/inbox" element={<InboxPage />} />
           <Route path="/quick-add" element={<QuickAdd />} />
+          <Route path="/trips" element={<Trips />} />
           <Route path="/occasions" element={<Occasions />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
@@ -140,7 +145,7 @@ function Shell() {
         <button className={`tab${moreOpen ? ' active' : ''}`} onClick={() => setMoreOpen(!moreOpen)}>
           <MoreHorizontal size={20} />
           <span>More</span>
-          {inboxCount > 0 && <span className="badge small">{inboxCount}</span>}
+          {inboxCount + reviewCount > 0 && <span className="badge small">{inboxCount + reviewCount}</span>}
         </button>
       </nav>
       {moreOpen && (
@@ -150,6 +155,7 @@ function Shell() {
               <NavLink key={to} to={to} className="sheet-link">
                 <Icon size={18} /> {label}
                 {to === '/inbox' && inboxCount > 0 && <span className="badge">{inboxCount}</span>}
+                {to === '/trips' && reviewCount > 0 && <span className="badge">{reviewCount}</span>}
               </NavLink>
             ))}
             <button className="sheet-link" onClick={() => supabase.auth.signOut()}>

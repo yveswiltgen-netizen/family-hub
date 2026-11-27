@@ -1,5 +1,5 @@
 export type Role = 'parent' | 'child' | 'family'
-export type Category = 'school' | 'spillschoul' | 'activity' | 'social' | 'family' | 'other'
+export type Category = 'school' | 'spillschoul' | 'activity' | 'social' | 'family' | 'travel' | 'other'
 export type Recurrence = 'none' | 'weekly' | 'biweekly' | 'monthly' | 'yearly'
 export type Priority = 'low' | 'medium' | 'high'
 export type ProjectStatus = 'idea' | 'planned' | 'in_progress' | 'done' | 'dropped'
@@ -52,6 +52,7 @@ export interface EventRow {
   occasion_id: string | null
   party_invite: boolean
   notes: string | null
+  trip_item_id: string | null
   event_people: { person_id: string }[]
 }
 
@@ -131,6 +132,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   activity: 'Activity',
   social: 'Social',
   family: 'Family',
+  travel: 'Travel',
   other: 'Other',
 }
 
@@ -151,3 +153,43 @@ export const STATUS_LABEL: Record<ProjectStatus, string> = {
 }
 
 export const PRIORITY_LABEL: Record<Priority, string> = { low: 'Low', medium: 'Medium', high: 'High' }
+
+export type TripItemKind = 'flight' | 'hotel' | 'car' | 'train' | 'other'
+export type TripItemStatus = 'to_review' | 'confirmed'
+
+export interface TripItem {
+  id: string
+  trip_id: string
+  kind: TripItemKind
+  status: TripItemStatus
+  title: string
+  provider: string | null
+  reference: string | null
+  start_date: string
+  start_time: string | null
+  start_tz: string
+  start_place: string | null
+  end_date: string
+  end_time: string | null
+  end_tz: string
+  end_place: string | null
+  details: string | null
+  source: string | null
+}
+
+export interface Trip {
+  id: string
+  title: string
+  destination: string | null
+  notes: string | null
+  trip_people: { person_id: string }[]
+  trip_items: TripItem[]
+}
+
+export const KIND_LABEL: Record<TripItemKind, string> = {
+  flight: 'Flight',
+  hotel: 'Hotel',
+  car: 'Car rental',
+  train: 'Train',
+  other: 'Other',
+}

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Pencil, Repeat, Trash2, Users, Car, StickyNote, CalendarDays } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { mutate, useData } from '../lib/data'
@@ -104,7 +105,12 @@ export default function EventDetail({ occ, onClose }: { occ: Occurrence; onClose
             )}
           </div>
         )}
-        {!askEdit && !askDelete && (
+        {ev.trip_item_id && (
+          <div className="actions">
+            <Link className="btn primary" to="/trips" onClick={onClose}>Open in Trips</Link>
+          </div>
+        )}
+        {!ev.trip_item_id && !askEdit && !askDelete && (
           <div className="actions">
             <button className="btn danger-ghost" onClick={() => setAskDelete(true)}>
               <Trash2 size={16} /> Delete
