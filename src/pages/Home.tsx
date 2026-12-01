@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, CalendarDays, CircleCheck, Cake, Wrench, AlertCircle, Inbox } from 'lucide-react'
+import { ArrowRight, CalendarDays, CircleCheck, Cake, Wrench, AlertCircle, Inbox, Wallet } from 'lucide-react'
 import { useData } from '../lib/data'
 import { addDays, daysUntilLabel, diffDays, fmt, fmtLong, relativeDay, todayISO } from '../lib/dates'
 import { byDay, expandEvents, inHoliday, nextOccasionDate, timeLabel, type Occurrence } from '../lib/calendar'
@@ -8,6 +8,8 @@ import EventDetail from '../components/EventDetail'
 import { TaskForm, TaskItem } from '../components/Tasks'
 import { Empty } from '../components/ui'
 import type { Task } from '../lib/types'
+import { contractMonths, currentMonth, eur, monthPay, useFinance } from '../lib/finance'
+import { monthNames } from '../lib/dates'
 
 function greeting() {
   const h = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Europe/Luxembourg' }).format(new Date()))
@@ -22,6 +24,8 @@ export default function Home() {
   const to = addDays(today, 6)
   const [occ, setOcc] = useState<Occurrence | null>(null)
   const [task, setTask] = useState<Task | null>(null)
+  const { data: fin } = useFinance()
+  const due = fin ? contractMonths(fin, currentMonth()).map((m) => monthPay(fin, m)).filter((p) => !p.payment && p.amount > 0).pop() : undefined
 
   const days = useMemo(() => {
     const occs = expandEvents(data.events, data.exceptions, data.holidays, today, to)
@@ -50,9 +54,16 @@ export default function Home() {
           <h1>{greeting()}</h1>
           <p className="sub">{fmtLong(today)}{holiday && ` · ${holiday.name}`}</p>
         </div>
-        <Link to="/inbox" className="pill-link">
-          <Inbox size={16} /> Inbox <span className="count">{inboxCount}</span>
-        </Link>
+        <div className="head-links">
+          {due && (
+            <Link to="/finances?tab=cleaning" className="pill-link">
+              <Wallet size={16} /> Cleaning {monthNames[Number(due.month.slice(5)) - 1]} <span className="count">{eur(due.amount)}</span>
+            </Link>
+          )}
+          <Link to="/inbox" className="pill-link">
+            <Inbox size={16} /> Inbox <span className="count">{inboxCount}</span>
+          </Link>
+        </div>
       </div>
 
       <div className="home-grid">

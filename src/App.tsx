@@ -3,7 +3,7 @@ import { BrowserRouter, NavLink, Route, Routes, useLocation, useNavigate } from 
 import type { Session } from '@supabase/supabase-js'
 import {
   Home as HomeIcon, Calendar as CalIcon, Inbox as InboxIcon, Cake, FolderOpen, CircleCheck, Wrench,
-  Users, Plane, Settings as SettingsIcon, Plus, House, MoreHorizontal, LogOut,
+  Users, Plane, Wallet, Settings as SettingsIcon, Plus, House, MoreHorizontal, LogOut,
 } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import { DataProvider, useData } from './lib/data'
@@ -21,6 +21,8 @@ import Household from './pages/Household'
 import Contacts from './pages/Contacts'
 import Settings from './pages/Settings'
 import Trips from './pages/Trips'
+import Finances from './pages/Finances'
+import Fiche from './pages/Fiche'
 
 const NAV = [
   { to: '/', label: 'Home', icon: HomeIcon },
@@ -30,6 +32,7 @@ const NAV = [
   { to: '/occasions', label: 'Occasions', icon: Cake },
   { to: '/projects', label: 'Projects', icon: FolderOpen },
   { to: '/todos', label: 'To-dos', icon: CircleCheck },
+  { to: '/finances', label: 'Finances', icon: Wallet },
   { to: '/household', label: 'Household admin', icon: Wrench },
   { to: '/contacts', label: 'Contacts', icon: Users },
   { to: '/settings', label: 'Settings', icon: SettingsIcon },
@@ -126,6 +129,8 @@ function Shell() {
           <Route path="/inbox" element={<InboxPage />} />
           <Route path="/quick-add" element={<QuickAdd />} />
           <Route path="/trips" element={<Trips />} />
+          <Route path="/finances" element={<Finances />} />
+          <Route path="/finances/fiche" element={<Fiche />} />
           <Route path="/occasions" element={<Occasions />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
